@@ -1,0 +1,15 @@
+# Data processing, numerical computing, and ML pipeline serialization
+# (pinned to match the training environment so `superkart_model.joblib` loads cleanly)
+pandas==2.2.3
+numpy==2.1.3
+scikit-learn==1.6.1
+xgboost==3.4.1
+joblib==1.6.0
+
+# Flask web framework, WSGI dependency, and production WSGI server (`gunicorn`)
+Werkzeug==3.1.9
+flask==3.1.3
+gunicorn==26.2.0
+
+# HTTP client library (useful for health checks, tests, or internal requests)
+requests==2.34.2
