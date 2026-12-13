@@ -1,0 +1,31 @@
+# Workflow identifier shown in the GitHub Actions UI
+name: ci
+
+# Run checks automatically on every branch push and pull request
+on: [push, pull_request]
+
+jobs:
+  # Single test job validating backend API behavior + frontend syntax
+  test:
+    # Provision a standard Linux runner environment
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. Check out the repository source code onto the runner
+      - uses: actions/checkout@v4
+
+      # 2. Install Python 3.12 to match the container runtime version
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+
+      # 3. Install pinned backend runtime/inference dependencies
+      - name: Install backend dependencies
+        run: pip install -r backend/requirements.txt
+
+      # 4. Run self-contained Flask API tests from `backend/` (loads real model artifact)
+      - name: Run API tests (loads the real model file)
+        run: cd backend && python test_api.py
+
+      # 5. Verify bytecode/syntax compilation of the Streamlit frontend script
+      - name: Syntax-check the frontend
+        run: python -m py_compile frontend/app.py
