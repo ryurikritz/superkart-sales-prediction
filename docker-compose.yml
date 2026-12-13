@@ -1,0 +1,24 @@
+# One-command alternative to the two `docker run` commands:   docker compose up --build
+services:
+  # Flask + Gunicorn model inference API service
+  backend:
+    # Build context and Dockerfile location in the final repo layout (`./backend`)
+    build: ./backend
+    # Explicit container name matching the `backend` hostname expected by `BACKEND_URL`
+    container_name: backend
+    # Map host port 7860 to container port 7860 for direct API access/health checks
+    ports: ["7860:7860"]
+
+  # Streamlit web UI service
+  frontend:
+    # Build context and Dockerfile location in the final repo layout (`./frontend`)
+    build: ./frontend
+    # Explicit container name for the frontend service
+    container_name: frontend
+    environment:
+      # Point Streamlit to the `backend` service over Docker Compose's internal network
+      BACKEND_URL: http://backend:7860
+    # Map host port 8501 to container port 8501 for accessing the Streamlit UI
+    ports: ["8501:8501"]
+    # Start `backend` before `frontend` when bringing up the stack
+    depends_on: [backend]
