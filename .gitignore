@@ -1,0 +1,13 @@
+# Local configuration and secret files (avoid committing credentials or environment overrides)
+config.json
+.env
+
+# Python bytecode cache directories and compiled `.pyc` files
+__pycache__/
+*.pyc
+
+# Jupyter/IPython notebook checkpoint folders
+.ipynb_checkpoints/
+
+# Streamlit secrets file (local/deployment secrets)
+.streamlit/secrets.toml
