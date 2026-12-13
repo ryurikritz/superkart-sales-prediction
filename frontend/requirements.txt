@@ -1,0 +1,9 @@
+# DataFrame manipulation for displaying batch CSVs, building the template CSV,
+# and attaching `Predicted_Sales` results (aligned with project pandas version)
+pandas==2.2.3
+
+# HTTP client used to call the Flask backend API (`/v1/predict` and `/v1/predictbatch`)
+requests==2.34.2
+
+# Web UI framework rendering the single-prediction and batch-prediction pages
+streamlit==1.66.1
